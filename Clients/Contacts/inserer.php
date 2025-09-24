@@ -1,0 +1,103 @@
+<?php
+
+include ("../barre/barre.php");
+    include ("../requetedb/bdconnect.php");
+
+    $nom     =$_POST["nom"];
+    $prénom   =$_POST["prénom"];
+    $mail       =$_POST["mail"];
+    $commentaires = $_POST["commentaire"];
+
+    $ajouter = "insert into contacts (nom,prénom,mail,commentaires) values 
+    ('$nom','$prénom','$mail','$commentaires')";
+    mysqli_query($bdd, $ajouter);
+    mysqli_close($bdd);
+
+?>
+<?php
+$bdd = new mysqli("localhost", "root", "", "supercar");
+$bdd->set_charset("utf8");
+ 
+$contenu = [];
+$resultats = mysqli_query($bdd, "SELECT * FROM contacteaccueil");
+while ($ligne = mysqli_fetch_assoc($resultats)) {
+    $contenu[$ligne['nom_champ']] = $ligne['valeur'];
+}
+?>
+
+<!DOCTYPE HTML>
+<html lang=fr>
+    <head>
+        <meta charset = "UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacts Supercar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            H2{font-size:30px;
+                margin-top:150px;
+            }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 50vh; /* Prend toute la hauteur de l'écran */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Image responsive */
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajuste l'image sans déformation */
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .H8{
+            font-size:20px;
+            color:#514C4B;
+        }
+
+        .H2{
+            font-size:50px;
+        }
+
+        .img1{
+            width:25px;
+        }
+        </style>
+
+    </head>
+<body>
+    <font face='arial'>
+
+    <div class="hero">
+<img src="<?php echo isset($contenu['imgpromo']) ? $contenu['imgpromo'] : ''; ?>" alt="Voiture de luxe">
+       
+    </div>
+
+    <div class="container mt-5">
+        <h1 class="H8" ><?php echo $contenu['titreh1'] ?? ''; ?></h1><h3 class="H2"><?php echo $contenu['titreh2'] ?? ''; ?></h3>
+    </div>
+        <center>
+<p>
+<div class="container mt-5">
+    <H2> Merci!! Supercar vous est reconnaissant pour votre avis! <img src="/supercar_project/assets/images/sourire.png" class="img1">
+ </h2>
+    <div>
+
+</p>
+
+
+<div class="container mt-5">
+    <a class="btn btn-dark" href="/supercar_project/Pages/Contacts/commentaire.php">Retour au formulaire</a>
+
+</p>
+
+</html>
