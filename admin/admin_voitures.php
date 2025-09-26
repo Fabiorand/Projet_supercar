@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("../../requetedb/bdconnect.php");
+include("../requetedb/bdconnect.php");
 
 // --- Récupération des voitures
 $requete = $bdd->query("SELECT * FROM voiture");
@@ -14,82 +14,138 @@ $voitures = $requete->fetchAll(PDO::FETCH_ASSOC);
     <title>Admin - Voitures</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body {
-            background: #121212;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-        h1 {
-            margin-left: 240px;
-            padding: 20px 0;
-        }
-        .main-content {
-            margin-left: 240px;
-            padding: 20px;
-        }
-        .voiture-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .voiture-card {
-            background-color: #1e1e1e;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-        }
-        .voiture-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 10px;
-        }
-        .voiture-title {
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .voiture-price {
-            color: #ffcc00;
-            font-size: 16px;
-            margin: 5px 0;
-        }
-        .voiture-buttons {
-            margin-top: 10px;
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
-            .sidebar {
+    body {
+        background: #0a192f; /* bleu très foncé */
+        color: #e2e8f0; /* gris clair lisible */
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-left: 240px;
+        padding: 20px 0;
+        color: #3b82f6; /* bleu vif */
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .main-content {
+        margin-left: 240px;
+        padding: 20px;
+    }
+
+    /* --- Grille voitures --- */
+    .voiture-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .voiture-card {
+        background-color: #1e293b; /* bleu gris foncé */
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .voiture-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(59,130,246,0.4); /* glow bleu */
+    }
+
+    .voiture-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .voiture-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: #fff;
+    }
+
+    .voiture-price {
+        color: #3b82f6; /* bleu vif pour le prix */
+        font-size: 16px;
+        margin: 5px 0;
+    }
+
+    .voiture-buttons {
+        margin-top: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .voiture-buttons button {
+        background-color: #0d6efd;
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .voiture-buttons button:hover {
+        background-color: #084298;
+        box-shadow: 0 4px 10px rgba(13,110,253,0.4);
+        transform: scale(1.05);
+    }
+
+    /* --- Sidebar --- */
+    .sidebar {
         height: 100vh;
         width: 220px;
         position: fixed;
         top: 0;
         left: 0;
-        background-color: #2a2a2a;
+        background-color: #112240; /* bleu marine */
         padding-top: 20px;
-        box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
+        box-shadow: 4px 0 12px rgba(0,0,0,0.4);
     }
 
     .sidebar h4 {
-        color: #fcbf49;
+        color: #60a5fa;
         text-align: center;
         margin-bottom: 15px;
+        font-size: 15px;
+        letter-spacing: 1px;
     }
 
     .sidebar a {
         padding: 12px 20px;
         text-decoration: none;
-        color: #eaeaea;
+        color: #cbd5e1;
         display: block;
+        font-size: 14px;
+        transition: background-color 0.3s, color 0.3s, transform 0.3s;
+        border-radius: 6px;
+        margin: 4px 10px;
     }
 
     .sidebar a:hover {
-        background-color: #fcbf49;
-        color: #000;
+        background-color: #0d6efd;
+        color: #fff;
+        transform: translateX(5px);
     }
-    </style>
+
+    /* --- Animation --- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
 </head>
 <body>
     <div class="sidebar">

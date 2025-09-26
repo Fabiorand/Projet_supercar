@@ -18,182 +18,205 @@ while ($ligne = mysqli_fetch_assoc($resultats)) {
 }
 ?>
 
+
 <style>
     body {
-        background-color: #121212;
-        color: #fff;
-        font-family: 'Poppins', sans-serif;
-        margin: 0;
-        padding: 0;
-    }
+    background: linear-gradient(135deg, #e6f2ff, #ffffff);
+    color: #1a1a1a;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
 
-    h1 {
-        text-align: center;
-        background-color: rgb(0, 0, 0);
-        color: #ffcc00;
-        padding: 20px;
-        font-size: 32px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-        margin-bottom: 30px;
-        margin-left: 220px;
-    }
+/* --- Titres --- */
+h1 {
+    text-align: center;
+    background-color: #0d6efd;
+    color: #fff;
+    padding: 20px;
+    font-size: 32px;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+    margin-bottom: 30px;
+    margin-left: 220px;
+    border-radius: 0 0 15px 15px;
+}
 
-    table {
-        width: 90%;
-        margin: auto;
-        border-collapse: collapse;
-        background-color: #1e1e1e;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
-    }
+/* --- Tableaux --- */
+table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.15);
+}
 
-    th, td {
-        padding: 15px 20px;
-        text-align: left;
-    }
+th, td {
+    padding: 15px 20px;
+    text-align: left;
+}
 
-    th {
-        background-color: #ffcc00;
-        color: #000;
-        font-size: 16px;
-        letter-spacing: 1px;
-    }
+th {
+    background-color: #0d6efd;
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
 
-    tr:nth-child(even) {
-        background-color: #1a1a1a;
-    }
+tr:nth-child(even) {
+    background-color: #f5f9ff;
+}
 
-    input[type="text"],
-    textarea {
-        width: 100%;
-        padding: 10px;
-        background-color: #2a2a2a;
-        color: #fff;
-        border: 1px solid #444;
-        border-radius: 5px;
-        font-size: 14px;
-        transition: border 0.3s;
-    }
+/* --- Formulaires --- */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #f0f6ff;
+    color: #1a1a1a;
+    border: 1px solid #b6d4fe;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
 
-    input[type="text"]:focus,
-    textarea:focus {
-        border-color: #ffcc00;
-        outline: none;
-    }
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.4);
+}
 
-    img {
-        max-width: 150px;
-        height: auto;
-        margin-top: 10px;
-        border-radius: 4px;
-        border: 1px solid #444;
-    }
+/* --- Images --- */
+img {
+    max-width: 150px;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
 
-    button[type="submit"] {
-        display: block;
-        margin: 30px auto;
-        padding: 12px 30px;
-        background-color: #ffcc00;
-        border: none;
-        border-radius: 30px;
-        font-size: 16px;
-        font-weight: bold;
-        color: #000;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-    }
+/* --- Bouton Submit --- */
+button[type="submit"] {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 30px;
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(13,110,253,0.3);
+}
 
-    button[type="submit"]:hover {
-        background-color: #e6b800;
-    }
+button[type="submit"]:hover {
+    background-color: #084298;
+    transform: translateY(-3px);
+}
 
+/* --- Sidebar --- */
+.sidebar {
+    height: 100vh;
+    width: 220px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #0d6efd, #3a8ef6);
+    padding-top: 20px;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    border-radius: 0 20px 20px 0;
+}
+
+.sidebar h4 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sidebar a {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #e6f2ff;
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    margin: 5px 10px;
+}
+
+.sidebar a:hover {
+    background-color: #ffffff;
+    color: #0d6efd;
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background-color: rgba(255,255,255,0.2);
+    color: #fff;
+    font-weight: bold;
+}
+
+.sidebar .secondary-menu {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 15px;
+}
+
+/* --- Topbar --- */
+.topbar {
+    background-color: #ffffff;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-left: 220px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0d6efd;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Contenu Principal --- */
+.main-content {
+    margin-left: 220px;
+    padding: 20px;
+    box-sizing: border-box;
+    width: calc(100% - 220px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
     .sidebar {
-        height: 100vh;
-        width: 220px;
-        position: fixed;
-        top: 0;
-        left: 0;
-        background-color: #2a2a2a;
-        padding-top: 20px;
-        box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
-        display: flex;
-        flex-direction: column;
-        z-index: 1000;
+        width: 100%;
+        position: relative;
+        height: auto;
+        border-radius: 0;
     }
 
-    .sidebar h4 {
-        color: #fcbf49;
-        text-align: center;
-        margin-bottom: 15px;
-        font-size: 16px;
-        font-weight: 600;
+    .topbar,
+    .header-section,
+    .main-content,
+    h1 {
+        margin-left: 0;
+        width: 100%;
     }
+}
 
-    .sidebar a {
-        padding: 12px 20px;
-        text-decoration: none;
-        color: #eaeaea;
-        display: block;
-        font-size: 15px;
-        font-weight: 500;
-    }
-
-    .sidebar a:hover {
-        background-color: #fcbf49;
-        color: #000;
-    }
-
-    .sidebar a.active {
-        background-color: #2a2a2a;
-        color: #fcbf49;
-    }
-
-    .sidebar .secondary-menu {
-        margin-top: 20px;
-        border-top: 1px solid #444;
-        padding-top: 15px;
-    }
-
-    .topbar {
-        background-color: #2a2a2a;
-        padding: 20px 40px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        margin-left: 220px;
-    }
-
-    .main-content {
-        margin-left: 220px;
-        padding: 0 20px;
-        box-sizing: border-box;
-        width: calc(100% - 220px);
-    }
-
-    @media (max-width: 768px) {
-        .sidebar {
-            width: 100%;
-            position: relative;
-            height: auto;
-        }
-
-        .topbar,
-        .header-section,
-        .main-content {
-            margin-left: 0;
-            width: 100%;
-        }
-    }
-
-    .logo {
-        font-size: 26px;
-        font-weight: 700;
-        color: #fcbf49;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-    }
 </style>
 
 <div class="sidebar">

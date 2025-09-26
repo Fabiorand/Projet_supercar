@@ -47,13 +47,13 @@ h1 {
         position: fixed;
         top: 0;
         left: 0;
-        background-color: #2a2a2a;
+        background-color: #112240;
         padding-top: 20px;
         box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
     }
 
     .sidebar h4 {
-        color: #fcbf49;
+        color: #084298;
         text-align: center;
         margin-bottom: 15px;
     }
@@ -66,16 +66,16 @@ h1 {
     }
 
     .sidebar a:hover {
-        background-color: #fcbf49;
+        background-color: #084298;
         color: #000;
     }
         :root {
-            --jaune: #ffcc00;
+            --jaune: #084298;
             --noir: #121212;
             --gris-fonce: #1e1e1e;
             --gris-clair: #2a2a2a;
         }
-        body { background: var(--noir); color: white; font-family: Arial, sans-serif; }
+        body { background: #112240; color: white; font-family: Arial, sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th { background: var(--jaune); color: black; padding: 10px; }
         td { padding: 10px; border-bottom: 1px solid #333; }

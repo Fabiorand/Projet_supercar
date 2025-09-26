@@ -17,64 +17,112 @@ $result = mysqli_query($conn, $requete);
   <style>
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #1c1c1c;
-      color: #f1f1f1;
+      background-color: #0a192f; /* bleu très foncé */
+      color: #e2e8f0; /* gris clair */
+      margin: 0;
+      padding: 0;
     }
+
+    /* --- Sidebar --- */
     .sidebar {
       height: 100vh;
       width: 220px;
       position: fixed;
       top: 0;
       left: 0;
-      background-color: #2a2a2a;
+      background-color: #112240; /* bleu marine */
       padding-top: 20px;
-      box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
+      box-shadow: 4px 0 12px rgba(0,0,0,0.4);
       display: flex;
       flex-direction: column;
     }
+
     .sidebar h4 {
-      color: #fcbf49;
+      color: #60a5fa; /* bleu clair */
       text-align: center;
       margin-bottom: 15px;
       font-size: 16px;
       font-weight: 600;
+      letter-spacing: 1px;
     }
+
     .sidebar a {
       padding: 12px 20px;
       text-decoration: none;
-      color: #eaeaea;
+      color: #cbd5e1;
       display: block;
       font-size: 15px;
       font-weight: 500;
+      border-radius: 6px;
+      margin: 4px 10px;
+      transition: background-color 0.3s, color 0.3s, transform 0.3s;
     }
+
     .sidebar a:hover {
-      background-color: #fcbf49;
-      color: #000;
+      background-color: #0d6efd;
+      color: #fff;
+      transform: translateX(5px);
     }
+
     .sidebar .secondary-menu {
       margin-top: 20px;
-      border-top: 1px solid #444;
+      border-top: 1px solid #334155;
       padding-top: 15px;
     }
+
+    /* --- Main content --- */
     .main-content {
       margin-left: 220px;
       padding: 30px;
-      background-color: #1c1c1c;
+      background-color: #0a192f;
       min-height: 100vh;
+      animation: fadeIn 0.6s ease-in-out;
     }
+
     h2 {
-      color: #fcbf49;
+      color: #3b82f6; /* bleu vif */
       margin-bottom: 20px;
       font-size: 22px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
+
+    /* --- Table --- */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1e293b; /* bleu gris foncé */
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(13,110,253,0.25);
+    }
+
     .table thead {
-      background-color: #fcbf49;
-      color: #1c1c1c;
+      background-color: #0d6efd; /* bleu vif */
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 14px;
     }
+
     .table td, .table th {
+      padding: 14px 16px;
       vertical-align: middle;
+      border-bottom: 1px solid #334155;
     }
-  </style>
+
+    .table tr:nth-child(even) {
+      background-color: #0f172a; /* alternance foncée */
+    }
+
+    /* --- Animation --- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+  
 </head>
 <body>
   <div class="sidebar">

@@ -1,4 +1,4 @@
-<?php
+<?php 
 $conn = mysqli_connect("localhost", "root", "", "supercar");
 if (!$conn) {
     die("Erreur de connexion à la base de données.");
@@ -10,7 +10,7 @@ $total_messages = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM contacts"))
 ?>
 
 <!DOCTYPE html>
-< lang="fr">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,114 +20,97 @@ $total_messages = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM contacts"))
   <style>
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #1c1c1c;
-      color: #f1f1f1;
+      background: linear-gradient(135deg, #e6f2ff, #ffffff);
+      color: #1a1a1a;
       margin: 0;
       padding: 0;
     }
+
+    /* --- Sidebar --- */
     .sidebar {
       height: 100vh;
-      width: 220px;
+      width: 230px;
       position: fixed;
       top: 0;
       left: 0;
-      background-color: #2a2a2a;
+      background: linear-gradient(180deg, #0d6efd, #3a8ef6);
       padding-top: 20px;
-      box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
       display: flex;
       flex-direction: column;
+      border-radius: 0 20px 20px 0;
     }
     .sidebar h4 {
-      color: #fcbf49;
+      color: #fff;
       text-align: center;
       margin-bottom: 15px;
       font-size: 16px;
       font-weight: 600;
+      letter-spacing: 1px;
     }
     .sidebar a {
       padding: 12px 20px;
       text-decoration: none;
-      color: #eaeaea;
+      color: #e6f2ff;
       display: block;
       font-size: 15px;
       font-weight: 500;
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      margin: 5px 10px;
     }
     .sidebar a:hover {
-      background-color: #f649fcff;
-      color: #000000ff;
-    }
-    .sidebar a.active {
-      background-color: #2a2a2aff;
-      color: #8e49fcff;
+      background-color: #ffffff;
+      color: #0d6efd;
+      transform: translateX(5px);
     }
     .sidebar .secondary-menu {
       margin-top: 20px;
-      border-top: 1px solid #444444ff;
+      border-top: 1px solid rgba(255,255,255,0.3);
       padding-top: 15px;
     }
+
+    /* --- Topbar --- */
     .topbar {
-      background-color: #2a2a2aff;
+      background-color: #ffffff;
       padding: 20px 40px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-left: 230px;
     }
-    .main-content {
-  margin-left: 220px;
-  padding: 0 20px;
-  box-sizing: border-box;
-  width: calc(100% - 220px);
-}
-
-/* Adapter la topbar et le header */
-.topbar,
-.header-section {
-  margin-left: 220px;
-  width: calc(100% - 220px);
-  box-sizing: border-box;
-  padding: 20px;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .sidebar {
-    width: 100%;
-    position: relative;
-    height: auto;
-  }
-
-  .topbar,
-  .header-section,
-  .main-content {
-    margin-left: 0;
-    width: 100%;
-  }
-}
     .logo {
       font-size: 26px;
       font-weight: 700;
-      color: #49d5fcff;
+      color: #0d6efd;
       text-transform: uppercase;
       letter-spacing: 2px;
     }
+
+    /* --- Header --- */
     .header-section {
       text-align: center;
       padding: 60px 20px 40px;
+      margin-left: 230px;
     }
     .header-section h1 {
       font-size: 38px;
-      color: #313a71ff;
+      color: #0d47a1;
       margin-bottom: 10px;
+      font-weight: 700;
     }
     .header-section p {
       font-size: 16px;
-      color: #aaa;
+      color: #555;
     }
+
+    /* --- Main content --- */
     .main {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px 40px;
+      margin-left: 230px;
     }
     .info-panels {
       display: grid;
@@ -135,47 +118,71 @@ $total_messages = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM contacts"))
       gap: 30px;
     }
     .panel {
-      background: linear-gradient(145deg, #704646ff, #262626ff);
+      background: #ffffff;
       padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 12px rgba(252, 191, 73, 0.15);
-      transition: 0.3s ease;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-align: center;
     }
     .panel:hover {
-      transform: scale(1.02);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(13,110,253,0.2);
     }
     .panel h3 {
-      color: #49fcbaff;
+      color: #0d6efd;
       margin-bottom: 15px;
       font-size: 20px;
+      font-weight: 600;
     }
     .panel p {
-      font-size: 36px;
+      font-size: 40px;
       font-weight: bold;
       margin: 0;
-      color: #fff;
+      color: #0d47a1;
     }
+
+    /* --- Shortcuts --- */
     .shortcuts {
-      margin-top: 1px;
+      margin-top: 40px;
       text-align: center;
     }
     .shortcuts a {
       display: inline-block;
       margin: 10px;
       padding: 12px 24px;
-      background-color: #494ffcff;
-      color: #1c1c1c;
+      background-color: #0d6efd;
+      color: #ffffff;
       text-decoration: none;
       border-radius: 30px;
       font-weight: 500;
       transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(13,110,253,0.3);
     }
     .shortcuts a:hover {
-      background-color: #0a0000ff;
+      background-color: #084298;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+        border-radius: 0;
+      }
+      .topbar,
+      .header-section,
+      .main {
+        margin-left: 0;
+        width: 100%;
+      }
     }
   </style>
 </head>
-<div class="sidebar">
+<body>
+  <div class="sidebar">
     <div>
       <h4>Visualisation</h4>
       <a href="Acceuil.php">Tableau de bord</a>
@@ -185,21 +192,23 @@ $total_messages = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM contacts"))
       <div class="secondary-menu">
         <h4>Modification</h4>
         <a href="admin_acceuil.php">Accueil</a>
-            <a href="admin_voitures.php">Voiture</a>
-            <a href="admin_essai.php">Demandes essai</a>
-            <a href="admin_services.php">Services</a>
-            <a href="Admin_contact.php">Contact</a>
+        <a href="admin_voitures.php">Voiture</a>
+        <a href="admin_essai.php">Demandes essai</a>
+        <a href="admin_services.php">Services</a>
+        <a href="Admin_contact.php">Contact</a>
       </div>
     </div>
   </div>
-<body>
+
   <div class="topbar">
     <div class="logo">SUPERCAR</div>
   </div>
+
   <div class="header-section">
     <h1>Accueil Administration</h1>
     <p>Gérez votre page ici</p>
   </div>
+
   <div class="main">
     <div class="info-panels">
       <div class="panel">
@@ -215,6 +224,6 @@ $total_messages = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM contacts"))
         <p><?php echo $total_messages; ?></p>
       </div>
     </div>
-   
+  </div>
 </body>
 </html>

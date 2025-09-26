@@ -26,61 +26,75 @@ while ($row = $result->fetch_assoc()) {
   <style>
     body {
         font-family: 'Poppins', sans-serif;
-        background-color: #121212;
-        color: #fff;
+        background-color: #0a192f; /* bleu foncé */
+        color: #e2e8f0; /* gris clair lisible */
         margin: 0;
         padding: 0;
     }
 
+    /* --- Sidebar --- */
     .sidebar {
         height: 100vh;
         width: 220px;
         position: fixed;
         top: 0;
         left: 0;
-        background-color: #2a2a2a;
+        background-color: #112240; /* bleu marine */
         padding-top: 20px;
-        box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
+        box-shadow: 4px 0 12px rgba(0,0,0,0.4);
     }
 
     .sidebar h4 {
-        color: #fcbf49;
+        color: #60a5fa; /* bleu clair */
         text-align: center;
         margin-bottom: 15px;
+        font-size: 15px;
+        letter-spacing: 1px;
     }
 
     .sidebar a {
         padding: 12px 20px;
         text-decoration: none;
-        color: #eaeaea;
+        color: #cbd5e1;
         display: block;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        border-radius: 6px;
+        margin: 4px 10px;
     }
 
     .sidebar a:hover {
-        background-color: #fcbf49;
-        color: #000;
+        background-color: #0d6efd;
+        color: #fff;
+        transform: translateX(5px);
     }
 
+    /* --- Main content --- */
     .main-content {
         margin-left: 240px;
         padding: 20px;
     }
 
+    /* --- Titre principal --- */
     h1 {
         text-align: center;
-        background-color: #000;
-        color: #ffcc00;
+        background-color: #112240;
+        color: #3b82f6; /* bleu vif */
         padding: 20px;
         font-size: 28px;
         margin-bottom: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
+    /* --- Table --- */
     table {
         width: 100%;
         border-collapse: collapse;
-        background-color: #1e1e1e;
+        background-color: #1e293b; /* gris bleu foncé */
         border-radius: 8px;
-        box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+        box-shadow: 0 0 12px rgba(13,110,253,0.25);
+        overflow: hidden;
     }
 
     th, td {
@@ -89,38 +103,64 @@ while ($row = $result->fetch_assoc()) {
     }
 
     th {
-        background-color: #ffcc00;
-        color: #000;
+        background-color: #0d6efd;
+        color: #fff;
+        font-size: 14px;
+        text-transform: uppercase;
     }
 
+    tr:nth-child(even) {
+        background-color: #0f172a; /* alternance foncée */
+    }
+
+    /* --- Inputs & Textarea --- */
     input[type="text"], textarea {
         width: 100%;
-        padding: 8px;
-        background-color: #2a2a2a;
-        color: #fff;
-        border: 1px solid #444;
-        border-radius: 5px;
+        padding: 10px;
+        background-color: #0f172a;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border 0.3s, box-shadow 0.3s;
     }
 
+    input[type="text"]:focus, textarea:focus {
+        border-color: #0d6efd;
+        outline: none;
+        box-shadow: 0 0 6px rgba(13,110,253,0.5);
+    }
+
+    /* --- Images --- */
     img {
         margin-top: 10px;
         max-width: 150px;
-        border: 1px solid #333;
-        border-radius: 5px;
+        border: 1px solid #334155;
+        border-radius: 6px;
     }
 
+    /* --- Bouton Submit --- */
     button[type="submit"] {
         margin: 30px auto;
         display: block;
-        background-color: #ffcc00;
-        color: #000;
+        background-color: #0d6efd;
+        color: #fff;
         font-weight: bold;
         border: none;
-        border-radius: 25px;
+        border-radius: 30px;
         padding: 12px 25px;
         cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 15px rgba(13,110,253,0.3);
     }
-  </style>
+
+    button[type="submit"]:hover {
+        background-color: #084298;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(13,110,253,0.4);
+    }
+</style>
+
 </head>
 <body>
 

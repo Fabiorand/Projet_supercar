@@ -35,7 +35,7 @@ $_SESSION['test'] = '';
   <div class="container-fluid">
     <a class="navbar-brand  text-white" href="#" >
       <!--insertion logo-->
-      <img src="/supercar_project/assets/images/barre-logo.PNG"  width="70" height="70" > SUPERCAR</a>
+      <img src="/PROJET_SUPERCAR/assets/images/barre-logo.PNG"  width="70" height="70" > SUPERCAR</a>
    
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -44,15 +44,15 @@ $_SESSION['test'] = '';
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-3 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active text-white mx-3" aria-current="page" href="/supercar_project/Pages/Accueil/accueil.php">Accueil</a>
+          <a class="nav-link active text-white mx-3" aria-current="page" href="/PROJET_SUPERCAR/Clients/Accueil/accueil.php">Accueil</a>
         </li>
        
         <li class="nav-item mx-3">
-          <a class="nav-link active text-white" href="/supercar_project/Pages/Voiture/Voiture-Accueil.php">Voitures</a>
+          <a class="nav-link active text-white" href="/PROJET_SUPERCAR/Clients/Voiture/Voiture-Accueil.php">Voitures</a>
         </li>
 
         <li class="nav-item mx-3">
-          <a class="nav-link active text-white" href="/supercar_project/Pages/Service/service.php">Services</a>
+          <a class="nav-link active text-white" href="/PROJET_SUPERCAR/Clients/Service/service.php">Services</a>
         </li>
 
         <li class="nav-item mx-3">
@@ -64,7 +64,7 @@ $_SESSION['test'] = '';
         </li>
 
         <li class="nav-item mx-3">
-          <a class="nav-link text-white" href="/supercar_project/Pages/Contacts/commentaire.php">Contactez-Nous</a>
+          <a class="nav-link text-white" href="/PROJET_SUPERCAR/Clients/Contacts/commentaire.php">Contactez-Nous</a>
         </li>
       </ul>
     </div>
@@ -102,15 +102,15 @@ $_SESSION['test'] = '';
                 <!-- Affiche le prénom de l'utilisateur -->
                 <span class="nom">Bonjour, <?php echo htmlspecialchars($_SESSION['nom']) . " " . htmlspecialchars($_SESSION['prenom']);?></span>
                 <!-- Lien pour se déconnecter -->
-                <a href="/supercar_project/Pages/connexion/deconnection.php" style="font-size: 12px; color: red; text-decoration: none; margin-top: 2px;">
+                <a href="//PROJET_SUPERCAR/Clients/connexion/deconnection.php" style="font-size: 12px; color: red; text-decoration: none; margin-top: 2px;">
                     Se déconnecter
                 </a>
             </div>
           </div>
     <?php } else { ?>
         <!-- Affiche le bouton de connexion si l'utilisateur n'est pas connecté -->
-        <a href="/supercar_project/Pages/connexion/page_connexion.php">
-            <img src="/supercar_project/assets/images/barre-personne.png"
+        <a href="/PROJET_SUPERCAR/Clients/connexion/page_connexion.php">
+            <img src="/PROJET_SUPERCAR/assets/images/barre-personne.png"
                  class="img1 mx-5"
                  alt="Connexion"
                  style="width: 40px; height: 40px;">

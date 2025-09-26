@@ -89,7 +89,7 @@ include ("../barre/barre.php");
         </head>
 
 <div class="hero">
-        <img src="/supercar_project/assets/images/Contacts-1.jpg" >
+        <img src="/PROJET_SUPERCAR/assets/images/Contacts-1.jpg" >
        
     </div>
 
@@ -101,7 +101,7 @@ include ("../barre/barre.php");
 
     <br><br><br><br>
     <div class="container mt-5 ">
-       <h1 class="H1"> Nous sommes là pour vous aider <img src="/supercar_project/assets/images/sourire.png" class="img2"> </h1>
+       <h1 class="H1"> Nous sommes là pour vous aider <img src="/PROJET_SUPERCAR/assets/images/sourire.png" class="img2"> </h1>
 
     </div>
 

@@ -45,89 +45,127 @@ if (isset($_POST['modifier_id'])) {
     <title>Admin - Gestion des Utilisateurs</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #1c1c1c;
-            color: #eaeaea;
-        }
-        .sidebar {
-            height: 100vh;
-            width: 220px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background-color: #2a2a2a;
-            padding-top: 20px;
-            box-shadow: 2px 0 5px rgba(252, 191, 73, 0.3);
-            display: flex;
-            flex-direction: column;
-        }
-        .sidebar h4 {
-            color: #fcbf49;
-            text-align: center;
-            margin-bottom: 15px;
-            font-size: 16px;
-            font-weight: 600;
-        }
-        .sidebar a {
-            padding: 12px 20px;
-            text-decoration: none;
-            color: #eaeaea;
-            display: block;
-            font-size: 15px;
-            font-weight: 500;
-        }
-        .sidebar a:hover {
-            background-color: #fcbf49;
-            color: #000;
-        }
-        .sidebar .secondary-menu {
-            margin-top: 20px;
-            border-top: 1px solid #444;
-            padding-top: 15px;
-        }
-        .main-content {
-            margin-left: 220px;
-            padding: 30px;
-            background-color: #1c1c1c;
-            min-height: 100vh;
-        }
-        h2 {
-            color: #fcbf49;
-            margin-bottom: 30px;
-            font-size: 24px;
-        }
-        .table thead {
-            background-color: #fcbf49;
-            color: #1c1c1c;
-        }
-        .btn-primary {
-            background-color: #fcbf49;
-            border: none;
-            font-size: 12px;
-            padding: 5px 10px;
-            color: #1c1c1c;
-        }
-        .btn-primary:hover {
-            background-color: #e0ab30;
-        }
-        .btn-danger {
-            background-color: #dc3545;
-            border: none;
-            font-size: 12px;
-            padding: 5px 10px;
-        }
-        .btn-danger:hover {
-            background-color: #c82333;
-        }
-        .toggle-password {
-            cursor: pointer;
-            color: #fcbf49;
-            margin-left: 6px;
-            font-size: 12px;
-        }
-    </style>
+   <style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #0a192f; /* bleu très foncé */
+        color: #e2e8f0; /* gris clair */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* --- Sidebar --- */
+    .sidebar {
+        height: 100vh;
+        width: 220px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: #112240; /* bleu marine */
+        padding-top: 20px;
+        box-shadow: 4px 0 12px rgba(0,0,0,0.4);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar h4 {
+        color: #60a5fa; /* bleu clair */
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .sidebar a {
+        padding: 12px 20px;
+        text-decoration: none;
+        color: #cbd5e1;
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        border-radius: 6px;
+        margin: 4px 10px;
+        transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    }
+
+    .sidebar a:hover {
+        background-color: #0d6efd; /* bleu vif */
+        color: #fff;
+        transform: translateX(5px);
+    }
+
+    .sidebar .secondary-menu {
+        margin-top: 20px;
+        border-top: 1px solid #334155;
+        padding-top: 15px;
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+        margin-left: 220px;
+        padding: 30px;
+        background-color: #0a192f;
+        min-height: 100vh;
+    }
+
+    h2 {
+        color: #3b82f6; /* bleu vif */
+        margin-bottom: 30px;
+        font-size: 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* --- Table --- */
+    .table thead {
+        background-color: #0d6efd; /* bleu vif */
+        color: #fff;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+
+    /* --- Boutons --- */
+    .btn-primary {
+        background-color: #3b82f6; /* bleu */
+        border: none;
+        font-size: 12px;
+        padding: 6px 12px;
+        color: #fff;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+        background-color: #2563eb; /* bleu plus foncé */
+    }
+
+    .btn-danger {
+        background-color: #ef4444; /* rouge vif */
+        border: none;
+        font-size: 12px;
+        padding: 6px 12px;
+        color: #fff;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-danger:hover {
+        background-color: #dc2626; /* rouge foncé */
+    }
+
+    /* --- Mot de passe toggle --- */
+    .toggle-password {
+        cursor: pointer;
+        color: #3b82f6; /* bleu vif */
+        margin-left: 6px;
+        font-size: 12px;
+        transition: color 0.3s ease;
+    }
+    .toggle-password:hover {
+        color: #60a5fa; /* bleu clair */
+    }
+</style>
+
 </head>
 <body>
     <!-- Sidebar -->
@@ -170,7 +208,7 @@ if (isset($_POST['modifier_id'])) {
 <tr>
   <form method="post">
     <td>
-      <input type="hidden" name="modifier_id" value="<?= $row['id'] ?>">
+      <input type="hidden" name="modifier_id" value="<?= $row['id_client'] ?>">
       <?= $row['id'] ?>
     </td>
     <td><input type="text" name="nom" value="<?= $row['nom'] ?>" class="form-control form-control-sm"></td>
